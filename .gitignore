@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+myenv/
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# React
+node_modules/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Testing
+.pytest_cache/
