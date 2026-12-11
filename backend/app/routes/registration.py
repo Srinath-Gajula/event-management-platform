@@ -14,6 +14,7 @@ from app.utils.dependencies import get_current_organization
 import csv
 from io import StringIO
 from fastapi.responses import StreamingResponse
+import json
 
 router = APIRouter(
     prefix="/events/{event_id}/registrations",
@@ -142,8 +143,11 @@ def export_registrations_csv(
         "Email",
         "Phone",
         "Ticket Category ID",
-        "Registration Date"
+        "Registration Date",
+        "Custom Responses"
     ])
+
+
 
     for registration in registrations:
         writer.writerow([
@@ -153,7 +157,8 @@ def export_registrations_csv(
             registration.email,
             registration.phone,
             registration.ticket_category_id,
-            registration.created_at
+            registration.created_at,
+            json.dumps(registration.form_data or {})
         ])
 
     output.seek(0)

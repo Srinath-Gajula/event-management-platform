@@ -17,6 +17,7 @@ class RegistrationResponse(BaseModel):
     name: str
     email: EmailStr
     phone: str
+    form_data: dict | None = None
 
     model_config = {
         "from_attributes": True

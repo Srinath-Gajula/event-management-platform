@@ -14,6 +14,10 @@ from app.schemas.event import (
 )
 from app.utils.dependencies import get_current_organization, get_db
 
+from app.schemas.landing_page import LandingPageUpdate
+
+from app.schemas.registration_form import RegistrationFormUpdate
+
 router = APIRouter(prefix="/events", tags=["Events"])
 
 
@@ -162,3 +166,95 @@ def get_public_event(
         )
 
     return event
+
+
+@router.put("/{event_id}/landing-page")
+def update_landing_page(
+    event_id: int,
+    landing_page: LandingPageUpdate,
+    db: Session = Depends(get_db),
+    current_organization: Organization = Depends(get_current_organization)
+):
+    event = db.query(Event).filter(
+        Event.id == event_id,
+        Event.organization_id == current_organization.id
+    ).first()
+
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    event.landing_page = landing_page.model_dump()
+
+    db.commit()
+    db.refresh(event)
+
+    return {
+        "message": "Landing page updated successfully",
+        "landing_page": event.landing_page
+    }
+
+
+@router.get("/{event_id}/landing-page")
+def get_landing_page(
+    event_id: int,
+    db: Session = Depends(get_db),
+    current_organization: Organization = Depends(get_current_organization)
+):
+    event = db.query(Event).filter(
+        Event.id == event_id,
+        Event.organization_id == current_organization.id
+    ).first()
+
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    return {
+        "event_id": event.id,
+        "landing_page": event.landing_page
+    }
+
+
+@router.put("/{event_id}/registration-form")
+def update_registration_form(
+    event_id: int,
+    form_data: RegistrationFormUpdate,
+    db: Session = Depends(get_db),
+    current_organization: Organization = Depends(get_current_organization)
+):
+    event = db.query(Event).filter(
+        Event.id == event_id,
+        Event.organization_id == current_organization.id
+    ).first()
+
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    event.registration_form = form_data.model_dump()
+
+    db.commit()
+    db.refresh(event)
+
+    return {
+        "message": "Registration form saved successfully",
+        "registration_form": event.registration_form
+    }
+
+
+@router.get("/{event_id}/registration-form")
+def get_registration_form(
+    event_id: int,
+    db: Session = Depends(get_db),
+    current_organization: Organization = Depends(get_current_organization)
+):
+    event = db.query(Event).filter(
+        Event.id == event_id,
+        Event.organization_id == current_organization.id
+    ).first()
+
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    return {
+        "event_id": event.id,
+        "registration_form": event.registration_form
+    }

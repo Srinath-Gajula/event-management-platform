@@ -166,6 +166,21 @@ async function exportRegistrations() {
           <h2 className="text-2xl font-bold text-gray-800">
             {event.title}
           </h2>
+          <div className="flex flex-wrap gap-3 mt-4">
+  <Link
+    to={`/events/${event.id}/landing-page`}
+    className="bg-purple-600 text-white px-5 py-2 rounded-lg"
+  >
+    Edit Landing Page
+  </Link>
+
+  <Link
+    to={`/events/${event.id}/registration-form`}
+    className="bg-green-600 text-white px-5 py-2 rounded-lg"
+  >
+    Build Registration Form
+  </Link>
+</div>
 
           <p className="text-gray-600 mt-3">
             {event.description || 'No description available'}
@@ -376,6 +391,7 @@ async function exportRegistrations() {
             <th className="p-4">Email</th>
             <th className="p-4">Phone</th>
             <th className="p-4">Registration ID</th>
+            <th className="p-4">Custom Responses</th>
           </tr>
         </thead>
 
@@ -386,6 +402,19 @@ async function exportRegistrations() {
               <td className="p-4">{registration.email}</td>
               <td className="p-4">{registration.phone}</td>
               <td className="p-4">{registration.registration_code}</td>
+              <td className="p-4">
+                {registration.form_data &&
+                Object.keys(registration.form_data).length > 0 ? (
+                    Object.entries(registration.form_data).map(([key, value]) => (
+                    <p key={key}>
+                        <strong>{key.replaceAll('_', ' ')}:</strong>{' '}
+                        {Array.isArray(value) ? value.join(', ') : String(value)}
+                    </p>
+                    ))
+                ) : (
+                    'No custom responses'
+                )}
+              </td>
             </tr>
           ))}
         </tbody>

@@ -8,6 +8,9 @@ import CreateEvent from './pages/CreateEvent'
 import EventDetails from './pages/EventDetails'
 import PublicEvent from './pages/PublicEvent'
 
+import LandingPageEditor from './pages/LandingPageEditor'
+import RegistrationFormBuilder from './pages/RegistrationFormBuilder'
+
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem('access_token')
 
@@ -58,6 +61,22 @@ function App() {
           }
         />
         <Route path="/public/events/:eventId" element={<PublicEvent />} />
+        <Route
+          path="/events/:eventId/landing-page"
+          element={
+            <ProtectedRoute>
+              <LandingPageEditor />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/events/:eventId/registration-form"
+          element={
+            <ProtectedRoute>
+              <RegistrationFormBuilder />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   )

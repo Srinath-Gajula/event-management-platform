@@ -29,6 +29,8 @@ class EventResponse(BaseModel):
     start_date: datetime
     end_date: datetime
     status: str
+    landing_page: dict | None = None
+    registration_form: dict | None = None
 
     model_config = {
         "from_attributes": True

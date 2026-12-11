@@ -1,5 +1,5 @@
 
-from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, JSON
 from sqlalchemy.sql import func
 
 from app.database import Base
@@ -31,6 +31,9 @@ class Event(Base):
         nullable=False,
         default="draft"
     )
+
+    landing_page = Column(JSON, nullable=True)
+    registration_form = Column(JSON, nullable=True)
 
     created_at = Column(
         DateTime(timezone=True),
