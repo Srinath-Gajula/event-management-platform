@@ -144,5 +144,6 @@ Frontend: `http://localhost:5173`
 - Never commit the actual `.env` file or expose secret keys.
 - Public event pages are available only for published events.
 - Organization APIs use authentication and organization-specific access checks.
+- Ticket category capacity is tracked, and registration is prevented when a ticket category is sold out.
 - Email confirmations and payment processing are not implemented.
 - Event-wide registration limits and scheduled registration windows are not currently implemented.
