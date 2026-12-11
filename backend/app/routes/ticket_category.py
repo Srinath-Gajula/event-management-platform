@@ -69,3 +69,25 @@ def get_ticket_categories(
     ).all()
 
     return tickets
+
+@router.get("/public", response_model=list[TicketCategoryResponse])
+def get_public_ticket_categories(
+    event_id: int,
+    db: Session = Depends(get_db)
+):
+    event = db.query(Event).filter(
+        Event.id == event_id,
+        Event.status == "published"
+    ).first()
+
+    if event is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Published event not found"
+        )
+
+    tickets = db.query(TicketCategory).filter(
+        TicketCategory.event_id == event_id
+    ).all()
+
+    return tickets

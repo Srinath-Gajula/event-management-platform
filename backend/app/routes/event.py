@@ -144,3 +144,21 @@ def update_event_status(
     db.refresh(event)
 
     return event
+
+@router.get("/public/{event_id}", response_model=EventResponse)
+def get_public_event(
+    event_id: int,
+    db: Session = Depends(get_db)
+):
+    event = db.query(Event).filter(
+        Event.id == event_id,
+        Event.status == "published"
+    ).first()
+
+    if event is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Published event not found"
+        )
+
+    return event
